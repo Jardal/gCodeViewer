@@ -59,10 +59,10 @@ html {
     border-bottom-right-radius: 10px;
 }
 
-#canvas{
-    /*float: left;*/
-    clear:none;
+#canvas {
+    display: block;
 }
+
 
 #drop_zone {
     border: 2px dashed #bbb;
@@ -177,3 +177,77 @@ html {
 }
 
 H1 { text-align: center }
+
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden; /* Zabrání zbytečným posuvníkům celé stránky */
+}
+
+#wrap {
+    width: 100% !important;
+    height: calc(100vh - 42px) !important; /* Celá výška okna mínus horní lišta */
+    display: flex;
+    box-sizing: border-box;
+    margin: 0 !important;
+}
+
+#control {
+    width: 320px !important; /* Pevná šířka levého panelu */
+    flex-shrink: 0;
+    height: 100%;
+    overflow-y: auto; /* Posuvník jen v levém panelu, pokud se nevejde */
+}
+
+#gcode {
+    flex-grow: 1; /* Pravá část zabere veškerý zbývající prostor */
+    width: auto !important;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+#tabs-min, .tab-content {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.tab-pane.active {
+    height: 100%;
+    position: relative;
+}
+
+/* Roztáhne 2D plátno a 3D náhled na maximum */
+#canvas {
+    width: calc(100% - 40px);
+    height: calc(100% - 40px);
+}
+
+/* Roztáhne 3D náhled na maximum, 2D canvas si řídí JS sám */
+#3d_container {
+    width: calc(100% - 40px) !important;
+    height: calc(100% - 40px) !important;
+}
+
+
+/* Svislý posuvník vrstev vpravo */
+#slider-vertical {
+    height: calc(100% - 50px) !important;
+    position: absolute;
+    right: 10px;
+    top: 10px;
+}
+
+/* Vodorovný posuvník průběhu vrstvy dole */
+#slider-horizontal {
+    width: calc(100% - 50px) !important;
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+}
+
+#gCodeContainer, .CodeMirror {
+    height: calc(100vh - 95px) !important;
+}
